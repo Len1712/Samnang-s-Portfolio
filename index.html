@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Set Samnang's Portfolio</title>
+  <style>
+  /* ====== Brand Palette ====== */
+:root {
+  --metfone-blue: #D6ECFF;   /* Softer pastel blue */
+  --metfone-purple: #E6DAFF; /* Softer pastel purple */
+
+  --text-dark: #000000;      /* Black text */
+  --text-light: #000000;     /* Force black text everywhere */
+
+  --gray-100: #f5f5f5;
+  --gray-300: #dddddd;
+
+  --wing-blue: #2196F3;
+  --wing-green: #4CAF50;
+}
+
+
+/* ====== Base ====== */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--text-dark);
+  background: var(--bg-light);
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+
+/* ====== Header / Nav ====== */
+header {
+  background: linear-gradient(to right, var(--metfone-blue), var(--metfone-purple));
+  margin-bottom: 20px; /* space under taskbar */
+}
+
+.nav {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: #000000; /* black brand name */
+}
+.menu {
+  display: flex;
+  gap: 22px;
+}
+.menu a {
+  color: #000000; /* black menu text */
+  font-weight: 700; /* bold menu text */
+}
+.menu a:hover {
+  background: rgba(0,0,0,0.08);
+}
+
+
+/* ====== Hero ====== */
+.hero {
+  background: linear-gradient(to right, var(--metfone-blue), var(--metfone-purple));
+  color: var(--text-light);
+  padding: 80px 20px;
+}
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 32px;
+  align-items: center;
+}
+.hero h1,
+.hero p {
+  color: #000000; /* black text */
+}
+.hero p {
+  margin: 0 0 24px;
+  font-size: clamp(16px, 2.5vw, 18px);
+  opacity: 0.9;
+}
+.hero__image {
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  max-width: 100%;
+}
+.hero__card {
+  background: #ffffff;
+  border: 1px solid var(--gray-300);
+  border-radius: 14px;
+  padding: 18px;
+}
+.hero__card h3 { margin: 0 0 10px; font-size: 16px; color: #000000; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  background: var(--gray-100);
+  border: 1px solid var(--gray-300);
+  color: #000000;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+
+/* ====== CTA Button ====== */
+.cta {
+  display: inline-block;
+  background: linear-gradient(to right, var(--metfone-blue), var(--metfone-purple));
+  color: #000000; /* black text */
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-weight: 700; /* bold button text */
+  font-size: 15px;
+  text-decoration: none;
+}
+.cta:hover {
+  background: #CBB6FF;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(137, 104, 205, 0.35);
+}
+
+
+/* ====== Sections ====== */
+section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px 20px;
+}
+.section__title {
+  font-size: 22px;
+  margin: 0 0 18px;
+  letter-spacing: 0.2px;
+  color: #000000;
+}
+.section__desc {
+  margin: 0 0 28px;
+  color: #000000;
+}
+
+
+/* ====== Grid Gallery ====== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.card {
+  background: #ffffff;
+  border: 1px solid var(--gray-300);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+}
+.thumb {
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(135deg, var(--wing-blue) 0%, var(--wing-green) 100%);
+}
+.card__body { padding: 14px; }
+.card__title { font-weight: 700; margin: 0 0 6px; color: #000000; }
+.card__meta { font-size: 13px; color: #000000; }
+
+
+/* ====== Strategic Marketing (case studies) ====== */
+.case {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.case__item {
+  background: linear-gradient(to right, var(--metfone-blue), var(--metfone-purple));
+  color: #000000; /* black text */
+  border-radius: 14px;
+  padding: 18px;
+  max-width: 540px;
+  margin: 0 auto 24px;
+  border: none;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+.case__item h4,
+.case__item p,
+.case__item blockquote,
+.case__item span,
+.case__item strong,
+.case__item em {
+  color: #000000 !important;
+  opacity: 1;
+  text-shadow: none;
+}
+.case__item h4 { margin: 0 0 8px; font-weight: 700; }
+.case__item p { margin: 0; color: #000000; }
+
+
+/* ====== Video Section ====== */
+.video-row {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+.video-block {
+  max-width: 520px;
+  flex: 1 1 320px;
+  text-align: center;
+}
+.video-compact {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+
+/* ====== Footer ====== */
+footer {
+  background: linear-gradient(to right, var(--metfone-blue), var(--metfone-purple));
+  color: #000000; /* black text */
+  border-top: 1px solid var(--gray-300);
+  margin-top: 40px;
+}
+.footer__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: center;
+}
+.footer__inner,
+.footer__inner a {
+  color: #000000;
+  font-weight: 700; /* bold footer text */
+}
+.social {
+  display: flex;
+  gap: 12px;
+}
+.social a {
+  background: var(--wing-blue);
+  color: #000000; /* black text inside social buttons */
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+
+/* ====== Responsive ====== */
+@media (max-width: 900px) {
+  .hero__inner { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .case { grid-template-columns: 1fr; }
+  .menu { gap: 14px; }
+}
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr; }
+  .footer__inner { grid-template-columns: 1fr; text-align: center; }
+  .menu { display: none; }
+}
+@media (max-width: 700px) {
+  .video-row {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+
+  </style>
+</head>
+<body>
+
+  <!-- ====== Header / Navigation ====== -->
+  <header>
+    <nav class="nav">
+      <div class="brand">SET Samnang</div>
+      <div class="menu">
+        <a href="#about">About Me</a>
+		
+        <a href="#showcase">Design Showcase</a>
+        <a href="#marketing">Soft Skill</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ====== Hero ====== -->
+  <section class="hero">
+    <div class="hero__inner">
+      <div>
+        <h1>Hello! I’m an IT Support Specialist.</h1>
+        <p>Positive IT Supporter like gentle, kind, helpful, sharing knowledge with skills in troubleshooting, design (Photoshop, Canva, CapCut) and small projects in Python, Java and HTML.</p>
+        <a class="cta" href="#showcase">View My Work</a>
+      </div>
+	 
+	 <div class="responsive">
+    <div class="gallery">
+      <a target="_blank" href="Images/Nang-2.png">
+        <img src="Images/Nang-2.png" alt="Web Development">
+      </a>
+    </div>
+  </div>
+	 
+
+  </section>
+
+  <!-- ====== About Me ====== -->
+ <section id="about">
+  <h2 class="section__title">About Me</h2>
+  <p class="section__desc">
+    A Second-year IT student at University of Cambodia. I provide dependable IT support with a gentle and kind approach, always ready to help and share knowledge with others. Alongside troubleshooting and assisting users, I enjoy creating clear visuals and digital content using tools like Photoshop, Canva and CapCut. I also have the ability to build small projects in Python, Java and HTML, blending technical problem‑solving with creative design. Explore selected work that reflects teamwork, reliability and a positive spirit in supporting both people and technology.
+  </p>
+
+  </section>
+
+  <!-- ====== Design Showcase (Grid Gallery) ====== -->
+  <section id="showcase">
+    <h2 class="section__title">Design Showcase</h2>
+    <p class="section__desc">Selected projects or click cards to open detailed case studies or full images.</p>
+<div class="grid"> <!-- Project 1 -->
+	
+
+	<article class="card"> 
+		<div class="thumb"> 
+		<img src="Images/Coffee.png" alt="Brand System — Retail"> </div>
+		
+	  </article>
+
+
+      <article class="card">
+        <div class="thumb">
+		<img src="Images/Ice Cream Blueberry.png" alt="Brand System — Retail"> </div>
+        <div class="card__body"> <h3 class="card__title"></h3>
+          
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+		<img src="Images/PchumBen.jpg" alt="Brand System — Retail"> </div>
+        <div class="card__body">
+          <h3 class="card__title"></h3>
+         
+        </div>
+      </article>
+
+
+  </section>
+
+
+  <!-- ====== Strategic Marketing (Case Studies) ====== -->
+  <section id="marketing">
+    <h2 class="section__title">Soft Skill</h2>
+    <p class="section__desc">Gentle, kind, helpful and collaborative —​ committed to sharing knowledge, supporting solutions and growing together with the company toward a long‑term vision.</p>
+
+    </div>
+  </section>
+
+  <!-- ====== Footer ====== -->
+  <footer>
+    <div class="footer__inner">
+      <div>
+        © <span id="year"></span> Set Samnang — Phnom Penh & Cambodia
+      </div>
+      <div class="social">
+        <a href="mailto:somnangseth06@gmail.com">Email</a>
+       <a href="https://t.me/reji_nang" target="_blank">Telegram</a>
+
+        <a href="https://www.facebook.com/share/18AQBRFuea/?mibextid=wwXIfr" aria-label="Facebook">Facebook</a>
+      <a href="tel:0964733273" class="cta">Call Now</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Auto-update year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
